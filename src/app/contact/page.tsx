@@ -20,6 +20,7 @@ import {
 import { useState } from 'react';
 import { useToast } from '@/hooks/use-toast';
 import { supabase } from '@/lib/supabase';
+import { trackLeadConversion } from '@/lib/gtag';
 import {
   Select,
   SelectContent,
@@ -102,6 +103,7 @@ export function ContactPage() {
         description: "Your case inquiry has been securely delivered to our team.",
       });
 
+      trackLeadConversion();
       setSubmitted(true);
       setFormData({
         name: '',

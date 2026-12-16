@@ -18,7 +18,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Google tag (gtag.js) - GTM-M5R8GX2M */}
+        {/* Google tag (gtag.js) - GTM-M5R8GX2M & AW-18636288561 */}
         <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-M5R8GX2M"></script>
         <script
           dangerouslySetInnerHTML={{
@@ -26,6 +26,8 @@ export default function RootLayout({
               window.dataLayer = window.dataLayer || [];
               function gtag(){dataLayer.push(arguments);}
               gtag('js', new Date());
+              gtag('config', 'GTM-M5R8GX2M');
+              gtag('config', 'AW-18636288561');
             `,
           }}
         />

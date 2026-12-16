@@ -9,6 +9,7 @@ import { Label } from '@/components/ui/label'
 import { Card } from '@/components/ui/card'
 import { useToast } from '@/hooks/use-toast'
 import { supabase } from '@/lib/supabase'
+import { trackLeadConversion } from '@/lib/gtag'
 import { 
   Loader2, 
   CheckCircle2, 
@@ -101,6 +102,7 @@ NARRATIVE: ${description}
          supabase.from('cases').update({ result_data: aiOutput }).eq('case_id', generatedId);
       }).catch(err => console.error("Background AI processing error:", err));
 
+      trackLeadConversion()
       setStep('result')
     } catch (error: any) {
       toast({ 
